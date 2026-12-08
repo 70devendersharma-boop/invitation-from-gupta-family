@@ -425,7 +425,7 @@
         </div>
 
         <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
-          <input id="paymentFromCashCheck" type="checkbox" class="w-4 h-4 rounded accent-teal-500" />
+          <input id="paymentFromCashCheck" type="checkbox" checked class="w-4 h-4 rounded accent-teal-500" />
           <span class="text-xs text-slate-200">Cash se diya? <span class="text-slate-400">(Mere Paas Cash me se bhi ghatayein)</span></span>
         </label>
 
@@ -998,7 +998,7 @@
         document.getElementById('paymentAmount').value = editItem ? editItem.amount : '';
         document.getElementById('paymentDate').value = editItem ? editItem.date : getLocalDateStr(0);
         document.getElementById('paymentNote').value = editItem ? (editItem.note || '') : '';
-        document.getElementById('paymentFromCashCheck').checked = false;
+        document.getElementById('paymentFromCashCheck').checked = !editItem;
         document.getElementById('paymentModal').classList.remove('hidden');
       }
 
