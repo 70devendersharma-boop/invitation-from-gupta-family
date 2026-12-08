@@ -121,6 +121,13 @@
           </button>
           <button
             type="button"
+            id="openCashBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"
+          >
+            <span>💵 Cash (+ / −)</span>
+          </button>
+          <button
+            type="button"
             id="exportCsvBtn"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer"
             title="Download CSV"
@@ -140,7 +147,7 @@
 
     <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6 flex-1">
       <!-- Overall Summary KPIs -->
-      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
           <div class="text-xs font-medium text-slate-400">Net Total Balance (Starting se)</div>
           <div id="kpiNetBalance" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">₹0</div>
@@ -155,6 +162,11 @@
           <div class="text-xs font-medium text-rose-400">Total Payment (Debits / Kate)</div>
           <div id="kpiTotalDebit" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1 tabular-nums">₹0</div>
           <div id="kpiTodayDebit" class="text-xs text-slate-400 mt-1">Aaj: ₹0</div>
+        </div>
+        <div class="bg-teal-950/35 border border-teal-700/50 rounded-2xl p-4">
+          <div class="text-xs font-medium text-teal-300">Mere Paas Cash (Cash Bacha Hai)</div>
+          <div id="kpiCashInHand" class="text-2xl sm:text-3xl font-extrabold text-teal-300 mt-1 tabular-nums">₹0</div>
+          <div id="kpiCashSub" class="text-xs text-slate-400 mt-1">Aaj Aaya: ₹0 • Diya: ₹0</div>
         </div>
       </section>
 
@@ -203,6 +215,7 @@
               <option value="Vi">Vi</option>
               <option value="Repairing">Repairing</option>
               <option value="Other">Other (Cash)</option>
+              <option value="Cash">Cash (Mere Paas)</option>
             </select>
 
             <select
@@ -212,6 +225,8 @@
               <option value="ALL">All Types</option>
               <option value="credit">Pese Aaye (+ / ₹0)</option>
               <option value="debit">Payment (−)</option>
+              <option value="cash_in">Cash Aaya (+)</option>
+              <option value="cash_out">Cash Diya (−)</option>
             </select>
 
             <div class="flex items-center gap-1.5">
@@ -409,6 +424,11 @@
           />
         </div>
 
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-800/70 border border-slate-700 cursor-pointer">
+          <input id="paymentFromCashCheck" type="checkbox" class="w-4 h-4 rounded accent-teal-500" />
+          <span class="text-xs text-slate-200">Cash se diya? <span class="text-slate-400">(Mere Paas Cash me se bhi ghatayein)</span></span>
+        </label>
+
         <div>
           <label for="paymentNote" class="block text-xs font-medium text-slate-300 mb-1.5">Note / Kisliye Payment (Optional)</label>
           <input
@@ -425,6 +445,75 @@
           </button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold cursor-pointer">
             Deduct &amp; Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CASH AAYA / DIYA (MERE PAAS CASH) -->
+  <div id="cashModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="cashModalTitle" class="text-base font-bold text-white">Mere Paas Cash Entry</h3>
+        <button type="button" id="closeCashModalBtn" class="text-slate-400 hover:text-white text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+      <form id="cashForm" class="p-5 space-y-4">
+        <input type="hidden" id="editCashId" value="" />
+        <input type="hidden" id="cashTypeInput" value="cash_in" />
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Cash Type Chunein</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="cashTypeInBtn" class="py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-teal-600/25 border-teal-500 text-teal-200">
+              + Cash Aaya
+            </button>
+            <button type="button" id="cashTypeOutBtn" class="py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300">
+              − Cash Diya / Kharch
+            </button>
+          </div>
+          <p id="cashModalBalanceHint" class="text-xs text-teal-300/90 mt-1.5">Abhi Mere Paas Cash: ₹0</p>
+        </div>
+
+        <div>
+          <label for="cashAmount" class="block text-xs font-medium text-slate-300 mb-1.5">Cash Amount (₹)</label>
+          <input
+            id="cashAmount"
+            type="number"
+            min="0"
+            step="1"
+            required
+            placeholder="e.g. 5000"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 tabular-nums"
+          />
+        </div>
+
+        <div>
+          <label for="cashDate" class="block text-xs font-medium text-slate-300 mb-1.5">Date Chunein (Calendar se koi bhi tarikh)</label>
+          <input
+            id="cashDate"
+            type="date"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <label for="cashNote" class="block text-xs font-medium text-slate-300 mb-1.5">Note / Detail (Optional)</label>
+          <input
+            id="cashNote"
+            type="text"
+            placeholder="e.g. Daily counter cash, Bank deposit, Dukan kharch"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancelCashBtn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold cursor-pointer">
+            Save Cash
           </button>
         </div>
       </form>
@@ -546,10 +635,31 @@
         let totalBal = 0;
         let totalCredit = 0;
         let totalDebit = 0;
+        let cashBal = 0;
+        let totalCashIn = 0;
+        let totalCashOut = 0;
 
         const enriched = sortedAsc.map(item => {
           const amt = Number(item.amount) || 0;
-          if (item.type === 'credit') {
+          if (item.type === 'cash_in') {
+            cashBal += amt;
+            totalCashIn += amt;
+            return {
+              ...item,
+              amount: amt,
+              runningSourceBal: cashBal,
+              runningTotalBal: totalBal
+            };
+          } else if (item.type === 'cash_out') {
+            cashBal -= amt;
+            totalCashOut += amt;
+            return {
+              ...item,
+              amount: amt,
+              runningSourceBal: cashBal,
+              runningTotalBal: totalBal
+            };
+          } else if (item.type === 'credit') {
             sourceBal[item.source] = (sourceBal[item.source] || 0) + amt;
             totalBal += amt;
             totalCredit += amt;
@@ -572,7 +682,10 @@
           sourceBal,
           totalBal,
           totalCredit,
-          totalDebit
+          totalDebit,
+          cashBal,
+          totalCashIn,
+          totalCashOut
         };
       }
 
@@ -599,15 +712,17 @@
       function renderApp() {
         if (!isAuthenticated) return;
 
-        const { enrichedDesc, sourceBal, totalBal, totalCredit, totalDebit } = computeLedger();
+        const { enrichedDesc, sourceBal, totalBal, totalCredit, totalDebit, cashBal, totalCashOut } = computeLedger();
         const today = getLocalDateStr(0);
 
         let todayCredit = 0;
         let todayDebit = 0;
+        let todayCashIn = 0;
         entries.forEach(e => {
           if (e.date === today) {
             if (e.type === 'credit') todayCredit += Number(e.amount) || 0;
-            else todayDebit += Number(e.amount) || 0;
+            else if (e.type === 'debit') todayDebit += Number(e.amount) || 0;
+            else if (e.type === 'cash_in') todayCashIn += Number(e.amount) || 0;
           }
         });
 
@@ -617,6 +732,8 @@
         document.getElementById('kpiTodayCredit').textContent = `Aaj: ${formatINR(todayCredit)}`;
         document.getElementById('kpiTotalDebit').textContent = formatINR(totalDebit);
         document.getElementById('kpiTodayDebit').textContent = `Aaj: ${formatINR(todayDebit)}`;
+        document.getElementById('kpiCashInHand').textContent = formatINR(cashBal);
+        document.getElementById('kpiCashSub').textContent = `Aaj Cash Aaya: ${formatINR(todayCashIn)} • Total Diya: ${formatINR(totalCashOut)}`;
 
         // Render source cards
         const grid = document.getElementById('sourceCardsGrid');
@@ -668,7 +785,7 @@
           let fCredit = 0;
           let fDebit = 0;
           filtered.forEach(item => {
-            if (item.type === 'credit') fCredit += item.amount;
+            if (item.type === 'credit' || item.type === 'cash_in') fCredit += item.amount;
             else fDebit += item.amount;
           });
           document.getElementById('filteredSummaryLabel').textContent = `Filtered Hisab (${filtered.length} entries):`;
@@ -697,20 +814,28 @@
         const sourceMap = {};
         SOURCES.forEach(s => { sourceMap[s.name] = s; });
 
+        sourceMap['Cash'] = { badge: 'bg-teal-500/15 text-teal-300 border-teal-500/30' };
         tbody.innerHTML = items.map(item => {
           const sInfo = sourceMap[item.source] || { badge: 'bg-slate-700 text-slate-200 border-slate-600' };
-          const isZero = item.type === 'credit' && item.amount === 0;
-          const typeBadge = item.type === 'debit'
-            ? '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">Payment (−)</span>'
-            : isZero
-              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-700/60 text-slate-300 border border-slate-600">₹0 Nil</span>'
-              : '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Aaye (+)</span>';
-
-          const amtText = item.type === 'debit'
-            ? `<span class="text-rose-400 font-bold">−${formatINR(item.amount)}</span>`
-            : isZero
-              ? `<span class="text-slate-400 font-medium">₹0</span>`
-              : `<span class="text-emerald-400 font-bold">+${formatINR(item.amount)}</span>`;
+          const isZero = (item.type === 'credit' || item.type === 'cash_in') && item.amount === 0;
+          let typeBadge = '';
+          let amtText = '';
+          if (item.type === 'debit') {
+            typeBadge = '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">Payment (−)</span>';
+            amtText = `<span class="text-rose-400 font-bold">−${formatINR(item.amount)}</span>`;
+          } else if (item.type === 'cash_in') {
+            typeBadge = '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-500/15 text-teal-300 border border-teal-500/30">Cash Aaya (+)</span>';
+            amtText = `<span class="text-teal-300 font-bold">+${formatINR(item.amount)}</span>`;
+          } else if (item.type === 'cash_out') {
+            typeBadge = '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-orange-500/15 text-orange-300 border border-orange-500/30">Cash Diya (−)</span>';
+            amtText = `<span class="text-orange-300 font-bold">−${formatINR(item.amount)}</span>`;
+          } else if (isZero) {
+            typeBadge = '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-700/60 text-slate-300 border border-slate-600">₹0 Nil</span>';
+            amtText = `<span class="text-slate-400 font-medium">₹0</span>`;
+          } else {
+            typeBadge = '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Aaye (+)</span>';
+            amtText = `<span class="text-emerald-400 font-bold">+${formatINR(item.amount)}</span>`;
+          }
 
           return `
             <tr class="hover:bg-slate-800/40 transition">
@@ -765,7 +890,7 @@
           grp.count += 1;
           if (!grp.sources[item.source]) grp.sources[item.source] = { credit: 0, debit: 0, hasZero: false };
 
-          if (item.type === 'credit') {
+          if (item.type === 'credit' || item.type === 'cash_in') {
             grp.credit += item.amount;
             grp.sources[item.source].credit += item.amount;
             if (item.amount === 0) grp.sources[item.source].hasZero = true;
@@ -873,6 +998,7 @@
         document.getElementById('paymentAmount').value = editItem ? editItem.amount : '';
         document.getElementById('paymentDate').value = editItem ? editItem.date : getLocalDateStr(0);
         document.getElementById('paymentNote').value = editItem ? (editItem.note || '') : '';
+        document.getElementById('paymentFromCashCheck').checked = false;
         document.getElementById('paymentModal').classList.remove('hidden');
       }
 
@@ -880,11 +1006,42 @@
         document.getElementById('paymentModal').classList.add('hidden');
       }
 
+      function setCashTypeUI(t) {
+        document.getElementById('cashTypeInput').value = t;
+        const inBtn = document.getElementById('cashTypeInBtn');
+        const outBtn = document.getElementById('cashTypeOutBtn');
+        if (t === 'cash_in') {
+          inBtn.className = 'py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-teal-600/25 border-teal-500 text-teal-200';
+          outBtn.className = 'py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300';
+        } else {
+          outBtn.className = 'py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-orange-600/25 border-orange-500 text-orange-200';
+          inBtn.className = 'py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-slate-800 border-slate-700 text-slate-300';
+        }
+      }
+
+      function openCashModal(editItem = null) {
+        const { cashBal } = computeLedger();
+        document.getElementById('editCashId').value = editItem ? editItem.id : '';
+        document.getElementById('cashModalTitle').textContent = editItem ? 'Cash Entry Edit Karein' : 'Mere Paas Cash Entry';
+        setCashTypeUI(editItem ? editItem.type : 'cash_in');
+        document.getElementById('cashModalBalanceHint').textContent = `Abhi Mere Paas Cash: ${formatINR(cashBal)}`;
+        document.getElementById('cashAmount').value = editItem ? editItem.amount : '';
+        document.getElementById('cashDate').value = editItem ? editItem.date : getLocalDateStr(0);
+        document.getElementById('cashNote').value = editItem ? (editItem.note || '') : '';
+        document.getElementById('cashModal').classList.remove('hidden');
+      }
+
+      function closeCashModal() {
+        document.getElementById('cashModal').classList.add('hidden');
+      }
+
       function openEditById(id) {
         const item = entries.find(e => e.id === id);
         if (!item) return;
         if (item.type === 'debit') {
           openPaymentModal(item);
+        } else if (item.type === 'cash_in' || item.type === 'cash_out') {
+          openCashModal(item);
         } else {
           openEntryModal(item.source, item);
         }
@@ -970,6 +1127,43 @@
       document.getElementById('openReceiveBtn').addEventListener('click', () => openEntryModal('Fly Pay'));
       document.getElementById('openRepairBtn').addEventListener('click', () => openEntryModal('Repairing'));
       document.getElementById('openPaymentBtn').addEventListener('click', () => openPaymentModal());
+      document.getElementById('openCashBtn').addEventListener('click', () => openCashModal());
+      document.getElementById('closeCashModalBtn').addEventListener('click', closeCashModal);
+      document.getElementById('cancelCashBtn').addEventListener('click', closeCashModal);
+      document.getElementById('cashTypeInBtn').addEventListener('click', () => setCashTypeUI('cash_in'));
+      document.getElementById('cashTypeOutBtn').addEventListener('click', () => setCashTypeUI('cash_out'));
+      document.getElementById('cashForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editCashId').value;
+        const type = document.getElementById('cashTypeInput').value;
+        const amount = Number(document.getElementById('cashAmount').value);
+        const date = document.getElementById('cashDate').value;
+        const note = document.getElementById('cashNote').value.trim();
+
+        if (isNaN(amount) || amount < 0 || !date) return;
+
+        if (editId) {
+          const idx = entries.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            entries[idx] = { ...entries[idx], type, source: 'Cash', amount, date, note };
+          }
+          showToast('Cash entry update ho gayi!');
+        } else {
+          entries.push({
+            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            type,
+            source: 'Cash',
+            amount,
+            date,
+            note,
+            createdAt: Date.now()
+          });
+          showToast(type === 'cash_in' ? `Cash Aaya +${formatINR(amount)} save!` : `Cash Diya −${formatINR(amount)} save!`);
+        }
+        saveEntries();
+        closeCashModal();
+        renderApp();
+      });
       document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
 
       document.getElementById('closeEntryModalBtn').addEventListener('click', closeEntryModal);
@@ -1044,7 +1238,21 @@
             note,
             createdAt: Date.now()
           });
-          showToast(`${source} se ${formatINR(amount)} kat gaya!`);
+          const deductCash = document.getElementById('paymentFromCashCheck').checked;
+          if (deductCash) {
+            entries.push({
+              id: 'tx_' + Date.now() + '_c_' + Math.random().toString(36).slice(2, 6),
+              type: 'cash_out',
+              source: 'Cash',
+              amount,
+              date,
+              note: `${source} payment${note ? ' - ' + note : ''}`,
+              createdAt: Date.now() + 1
+            });
+            showToast(`${source} aur Cash dono se ${formatINR(amount)} kat gaya!`);
+          } else {
+            showToast(`${source} se ${formatINR(amount)} kat gaya!`);
+          }
         }
         saveEntries();
         closePaymentModal();
@@ -1080,7 +1288,7 @@
       });
 
       // Open native calendar picker on click where supported
-      ['entryDate', 'paymentDate', 'filterFromDate', 'filterToDate'].forEach(id => {
+      ['entryDate', 'paymentDate', 'cashDate', 'filterFromDate', 'filterToDate'].forEach(id => {
         const el = document.getElementById(id);
         el.addEventListener('click', () => {
           try { if (typeof el.showPicker === 'function') el.showPicker(); } catch (e) {}
