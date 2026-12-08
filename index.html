@@ -1,777 +1,1106 @@
 <!DOCTYPE html>
-<html lang="hi" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>विवाह निमंत्रण | आयु० पूजा गुप्ता संग चि० गणेश कानू</title>
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&family=Yatra+One&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        royalMaroon: '#4A0404',
-                        deepCrimson: '#6B0F1A',
-                        velvetRed: '#800020',
-                        champagneGold: '#F3E5AB',
-                        antiqueGold: '#D4AF37',
-                        brightGold: '#FFD700',
-                        warmIvory: '#FFFDF7',
-                        sandalwood: '#F9F1DF'
-                    },
-                    fontFamily: {
-                        heading: ['"Yatra One"', 'serif'],
-                        display: ['"Rozha One"', 'serif'],
-                        body: ['"Tiro Devanagari Hindi"', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body {
-            background-color: #FFFDF7;
-            color: #3D0A0A;
-            font-family: 'Tiro Devanagari Hindi', serif;
-            overflow-x: hidden;
-        }
-
-        .bg-maroon {
-            background: radial-gradient(circle at center, #780A18 0%, #4A0404 70%, #2D0202 100%);
-        }
-
-        /* Gold text shine */
-        .gold-text {
-            background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% auto;
-            animation: shine 4s linear infinite;
-        }
-
-        @keyframes shine {
-            0% { background-position: 0% center; }
-            100% { background-position: 200% center; }
-        }
-
-        /* Circle spin */
-        .spin-slow {
-            animation: spin1 45s linear infinite;
-        }
-        .spin-reverse {
-            animation: spin2 60s linear infinite;
-        }
-
-        @keyframes spin1 {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes spin2 {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
-
-        /* Glow effect */
-        .glow {
-            animation: glowAnim 3.5s ease-in-out infinite;
-        }
-
-        @keyframes glowAnim {
-            0%, 100% {
-                filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.45));
-                transform: scale(1);
-            }
-            50% {
-                filter: drop-shadow(0 0 28px rgba(255, 215, 0, 0.85));
-                transform: scale(1.03);
-            }
-        }
-
-        /* Up down animation */
-        .float-box {
-            animation: floatAnim 4s ease-in-out infinite;
-        }
-
-        @keyframes floatAnim {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        /* Scroll animations */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(45px) scale(0.97);
-            transition: all 0.95s ease;
-        }
-
-        .fade-left {
-            opacity: 0;
-            transform: translateX(-45px);
-            transition: all 0.95s ease;
-        }
-
-        .fade-right {
-            opacity: 0;
-            transform: translateX(45px);
-            transition: all 0.95s ease;
-        }
-
-        .fade-zoom {
-            opacity: 0;
-            transform: scale(0.85);
-            transition: all 1s ease;
-        }
-
-        .fade-up.show,
-        .fade-left.show,
-        .fade-right.show,
-        .fade-zoom.show {
-            opacity: 1;
-            transform: translate(0, 0) scale(1);
-        }
-
-        /* Card border style */
-        .card-box {
-            background: linear-gradient(180deg, #FFFDF7 0%, #FAF0DC 100%);
-            border: 2px solid #D4AF37;
-            box-shadow: 0 12px 32px -8px rgba(74, 4, 4, 0.15), inset 0 0 0 4px #FFFDF7, inset 0 0 0 5px rgba(212, 175, 55, 0.45);
-            position: relative;
-        }
-
-        /* Falling petals canvas */
-        #petals {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 40;
-        }
-
-        /* Line divider */
-        .line-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .line-divider::before,
-        .line-divider::after {
-            content: "";
-            height: 2px;
-            flex: 1;
-            max-width: 120px;
-            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
-        }
-
-        /* Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #2D0202;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D4AF37;
-            border-radius: 999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devender Hisab-Kitab &amp; Ledger</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-amber-300 selection:text-red-950">
+<body class="bg-slate-950 text-slate-100 min-h-screen antialiased">
 
-    <!-- Falling flowers canvas -->
-    <canvas id="petals"></canvas>
+  <!-- LOGIN OVERLAY (Required on every refresh) -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950">
+    <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl shadow-2xl p-6 sm:p-8 backdrop-blur">
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center shadow-lg shadow-indigo-600/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-white tracking-tight">Devender Hisab Ledger</h1>
+          <p class="text-xs text-slate-400">Har refresh par login zaroori hai</p>
+        </div>
+      </div>
 
-    <!-- Top Toran Design -->
-    <div class="fixed top-0 left-0 right-0 z-30 pointer-events-none overflow-hidden h-8 sm:h-10 opacity-90">
-        <svg class="w-full h-full" preserveAspectRatio="none" viewBox="0 0 1200 40" fill="none">
-            <path d="M0 0 Q 50 38, 100 0 Q 150 38, 200 0 Q 250 38, 300 0 Q 350 38, 400 0 Q 450 38, 500 0 Q 550 38, 600 0 Q 650 38, 700 0 Q 750 38, 800 0 Q 850 38, 900 0 Q 950 38, 1000 0 Q 1050 38, 1100 0 Q 1150 38, 1200 0" stroke="#D4AF37" stroke-width="3" fill="rgba(74, 4, 4, 0.85)"/>
-            <circle cx="50" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="150" cy="19" r="4" fill="#FF8C00"/>
-            <circle cx="250" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="350" cy="19" r="4" fill="#FF8C00"/>
-            <circle cx="450" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="550" cy="19" r="4" fill="#FF8C00"/>
-            <circle cx="650" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="750" cy="19" r="4" fill="#FF8C00"/>
-            <circle cx="850" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="950" cy="19" r="4" fill="#FF8C00"/>
-            <circle cx="1050" cy="19" r="4" fill="#FFD700"/>
-            <circle cx="1150" cy="19" r="4" fill="#FF8C00"/>
-        </svg>
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="loginId" class="block text-xs font-medium text-slate-300 mb-1.5">User ID</label>
+          <input
+            id="loginId"
+            type="text"
+            autocomplete="username"
+            placeholder="Enter User ID"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+          />
+        </div>
+
+        <div>
+          <label for="loginPass" class="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+          <div class="relative">
+            <input
+              id="loginPass"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter Password"
+              required
+              class="w-full px-3.5 py-2.5 pr-16 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+            />
+            <button
+              type="button"
+              id="togglePassBtn"
+              class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 hover:text-white px-2 py-1 rounded"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="hidden text-xs text-rose-400 bg-rose-950/60 border border-rose-800/70 rounded-lg px-3 py-2">
+          Galat ID ya Password! Kripya sahi details daalein.
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold text-sm transition shadow-lg shadow-indigo-600/25 cursor-pointer"
+        >
+          Unlock Ledger
+        </button>
+      </form>
     </div>
+  </div>
 
-    <!-- Header Section -->
-    <header class="relative min-h-screen flex flex-col items-center justify-center text-center px-4 py-16 overflow-hidden text-amber-50 bg-maroon">
-        
-        <!-- Background rotating circle -->
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-15">
-            <svg class="w-[520px] h-[520px] sm:w-[780px] sm:h-[780px] spin-slow text-amber-300" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-                <circle cx="100" cy="100" r="95" stroke-width="0.6" stroke-dasharray="3 3"/>
-                <circle cx="100" cy="100" r="82" stroke-width="1"/>
-                <circle cx="100" cy="100" r="65" stroke-width="0.6"/>
-                <circle cx="100" cy="100" r="45" stroke-width="1.2"/>
-                <g stroke-width="0.6">
-                    <path d="M100 5 L100 195 M5 100 L195 100 M32 32 L168 168 M168 32 L32 168"/>
-                    <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" fill="none"/>
-                    <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" fill="none" transform="rotate(45 100 100)"/>
-                </g>
-            </svg>
+  <!-- MAIN APP (Hidden until login) -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-bold text-white shadow">
+            ₹
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Devender Hisab &amp; Ledger</h1>
+            <p class="text-xs text-slate-400">Fly Pay • Deal N Pay • Soul Pay • Airtel • Jio • Vi • Repairing • Other</p>
+          </div>
         </div>
 
-        <!-- Corner borders -->
-        <div class="absolute top-6 left-4 sm:top-8 sm:left-8 w-16 h-16 sm:w-24 sm:h-24 border-t-2 border-l-2 border-amber-400/60 rounded-tl-2xl pointer-events-none"></div>
-        <div class="absolute top-6 right-4 sm:top-8 sm:right-8 w-16 h-16 sm:w-24 sm:h-24 border-t-2 border-r-2 border-amber-400/60 rounded-tr-2xl pointer-events-none"></div>
-        <div class="absolute bottom-6 left-4 sm:bottom-8 sm:left-8 w-16 h-16 sm:w-24 sm:h-24 border-b-2 border-l-2 border-amber-400/60 rounded-bl-2xl pointer-events-none"></div>
-        <div class="absolute bottom-6 right-4 sm:bottom-8 sm:right-8 w-16 h-16 sm:w-24 sm:h-24 border-b-2 border-r-2 border-amber-400/60 rounded-br-2xl pointer-events-none"></div>
-
-        <div class="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-            
-            <p class="font-heading text-xl sm:text-3xl tracking-wider gold-text mb-4 fade-up show">
-                !! श्री गणेशाय नमः !!
-            </p>
-
-            <!-- Ganesha Photo SVG -->
-            <div class="relative my-3 sm:my-5 glow fade-zoom show">
-                <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-amber-500/20 to-red-950/60 border-2 border-amber-400/70 flex items-center justify-center p-3 shadow-2xl">
-                    <svg viewBox="0 0 220 220" class="w-full h-full">
-                        <defs>
-                            <linearGradient id="ganeshaGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#FFF2B2"/>
-                                <stop offset="45%" stop-color="#FFD700"/>
-                                <stop offset="100%" stop-color="#B8860B"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M85 48 Q110 15 135 48 Z" fill="url(#ganeshaGold)"/>
-                        <circle cx="110" cy="22" r="5" fill="#FFF2B2"/>
-                        <path d="M78 56 Q110 42 142 56" stroke="url(#ganeshaGold)" stroke-width="5" stroke-linecap="round" fill="none"/>
-                        <path d="M104 62 Q110 74 116 62" stroke="#FF4500" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        <circle cx="110" cy="68" r="2.2" fill="#FFD700"/>
-                        <path d="M74 66 C44 60, 38 108, 72 114 C64 98, 66 80, 74 66 Z" fill="url(#ganeshaGold)" opacity="0.92"/>
-                        <path d="M146 66 C176 60, 182 108, 148 114 C156 98, 154 80, 146 66 Z" fill="url(#ganeshaGold)" opacity="0.92"/>
-                        <path d="M86 78 Q94 73 101 78" stroke="url(#ganeshaGold)" stroke-width="3" stroke-linecap="round" fill="none"/>
-                        <path d="M119 78 Q126 73 134 78" stroke="url(#ganeshaGold)" stroke-width="3" stroke-linecap="round" fill="none"/>
-                        <path d="M102 82 C100 108, 86 128, 74 124 C64 120, 68 106, 78 109 C82 110, 81 116, 76 116" stroke="url(#ganeshaGold)" stroke-width="9" stroke-linecap="round" fill="none"/>
-                        <path d="M90 98 L81 105" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"/>
-                        <path d="M124 96 L134 104" stroke="#FFFDF7" stroke-width="3.5" stroke-linecap="round"/>
-                        <path d="M76 134 C58 158, 76 190, 110 190 C144 190, 162 158, 144 134" stroke="url(#ganeshaGold)" stroke-width="7" stroke-linecap="round" fill="none"/>
-                        <path d="M84 136 Q112 162 138 176" stroke="#FFF2B2" stroke-width="2.5" stroke-dasharray="3 2" fill="none"/>
-                        <path d="M62 196 Q110 212 158 196 Q110 202 62 196 Z" fill="url(#ganeshaGold)"/>
-                    </svg>
-                </div>
-            </div>
-
-            <!-- Shloka -->
-            <div class="mt-3 px-4 py-3 rounded-2xl bg-red-950/50 border border-amber-400/30 backdrop-blur-sm fade-up show">
-                <p class="text-lg sm:text-2xl text-amber-100 leading-relaxed font-medium">
-                    वक्रतुण्ड महाकाय, सूर्यकोटि समप्रभः ।<br>
-                    निर्विघ्नं कुरु मे देव, सर्वकार्येषु सर्वदा ।।
-                </p>
-            </div>
-
-            <div class="mt-6 line-divider w-full max-w-md fade-up show">
-                <span class="text-amber-300 text-lg">❖</span>
-            </div>
-            <p class="mt-3 font-heading text-xl sm:text-3xl text-amber-200 tracking-wide fade-up show">
-                परमपिता परमात्मा की असीम अनुकम्पा से
-            </p>
-
-            <!-- Main Names Box -->
-            <div class="mt-8 p-6 sm:p-8 rounded-3xl border border-amber-400/40 bg-gradient-to-b from-amber-500/10 to-red-950/60 shadow-2xl fade-up show">
-                <span class="inline-block px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-sm sm:text-base mb-3">
-                    शुभ विवाह निमंत्रण
-                </span>
-                <h1 class="font-display text-3xl sm:text-5xl md:text-6xl gold-text py-1">
-                    आयु० पूजा गुप्ता
-                </h1>
-                <div class="my-2 flex items-center justify-center gap-3">
-                    <span class="h-[1px] w-12 bg-amber-400/60"></span>
-                    <span class="px-4 py-1 rounded-full bg-amber-400 text-red-950 font-heading text-lg sm:text-xl shadow-md">
-                        संग
-                    </span>
-                    <span class="h-[1px] w-12 bg-amber-400/60"></span>
-                </div>
-                <h2 class="font-display text-3xl sm:text-5xl md:text-6xl gold-text py-1">
-                    चि० गणेश कानू
-                </h2>
-                <p class="mt-4 text-amber-100/90 text-base sm:text-xl">
-                    शनिवार, दिनांक 12 दिसम्बर 2026
-                </p>
-            </div>
-
-            <!-- Scroll button -->
-            <a href="#couple-details" class="mt-10 inline-flex flex-col items-center text-amber-200 hover:text-amber-100 transition group cursor-pointer">
-                <span class="text-sm sm:text-base tracking-wider mb-1">नीचे स्क्रॉल करें</span>
-                <div class="w-8 h-12 rounded-full border-2 border-amber-300/70 flex justify-center p-1.5">
-                    <div class="w-1.5 h-3 bg-amber-300 rounded-full animate-bounce"></div>
-                </div>
-            </a>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="openReceiveBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"
+          >
+            <span>+ Pese Aaye / ₹0</span>
+          </button>
+          <button
+            type="button"
+            id="openRepairBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"
+          >
+            <span>🔧 Repairing</span>
+          </button>
+          <button
+            type="button"
+            id="openPaymentBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold transition cursor-pointer shadow-sm"
+          >
+            <span>− Payment</span>
+          </button>
+          <button
+            type="button"
+            id="exportCsvBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition cursor-pointer"
+            title="Download CSV"
+          >
+            <span>CSV</span>
+          </button>
+          <button
+            type="button"
+            id="logoutBtn"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 text-xs sm:text-sm font-medium transition cursor-pointer"
+          >
+            <span>Lock</span>
+          </button>
         </div>
+      </div>
     </header>
 
-    <!-- Couple Details Section -->
-    <section id="couple-details" class="relative py-16 sm:py-24 px-4 sm:px-8 max-w-5xl mx-auto">
-        
-        <div class="text-center mb-12 fade-up">
-            <span class="text-amber-700 font-semibold tracking-widest text-sm sm:text-base uppercase">॥ मंगल परिणय ॥</span>
-            <h2 class="font-heading text-3xl sm:text-5xl text-royalMaroon mt-1">वर-वधू परिचय</h2>
-            <div class="line-divider mt-3">
-                <span class="text-amber-600 text-xl">❦</span>
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 space-y-6 flex-1">
+      <!-- Overall Summary KPIs -->
+      <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-medium text-slate-400">Net Total Balance (Starting se)</div>
+          <div id="kpiNetBalance" class="text-2xl sm:text-3xl font-extrabold text-white mt-1 tabular-nums">₹0</div>
+          <div id="kpiEntryCount" class="text-xs text-slate-500 mt-1">0 total entries</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-medium text-emerald-400">Total Pese Aaye (Credits)</div>
+          <div id="kpiTotalCredit" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1 tabular-nums">₹0</div>
+          <div id="kpiTodayCredit" class="text-xs text-slate-400 mt-1">Aaj: ₹0</div>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-medium text-rose-400">Total Payment (Debits / Kate)</div>
+          <div id="kpiTotalDebit" class="text-2xl sm:text-3xl font-extrabold text-rose-400 mt-1 tabular-nums">₹0</div>
+          <div id="kpiTodayDebit" class="text-xs text-slate-400 mt-1">Aaj: ₹0</div>
+        </div>
+      </section>
+
+      <!-- Per-Source Balance Cards -->
+      <section>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-semibold text-slate-300 uppercase tracking-wider">Har Source Ka Alag Balance</h2>
+          <span class="text-xs text-slate-500">Click karke filter karein</span>
+        </div>
+        <div id="sourceCardsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      </section>
+
+      <!-- View Tabs & Filters -->
+      <section class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <div class="p-4 border-b border-slate-800 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <!-- Tabs -->
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-800 self-start">
+            <button
+              type="button"
+              id="tabLedgerBtn"
+              class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white"
+            >
+              Full Ledger (Starting se)
+            </button>
+            <button
+              type="button"
+              id="tabDateSummaryBtn"
+              class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white"
+            >
+              Date-Wise Hisab
+            </button>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap items-center gap-2">
+            <select
+              id="filterSource"
+              class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="ALL">All Sources</option>
+              <option value="Fly Pay">Fly Pay</option>
+              <option value="Deal N Pay">Deal N Pay</option>
+              <option value="Soul Pay">Soul Pay</option>
+              <option value="Airtel">Airtel</option>
+              <option value="Jio">Jio</option>
+              <option value="Vi">Vi</option>
+              <option value="Repairing">Repairing</option>
+              <option value="Other">Other (Cash)</option>
+            </select>
+
+            <select
+              id="filterType"
+              class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="ALL">All Types</option>
+              <option value="credit">Pese Aaye (+ / ₹0)</option>
+              <option value="debit">Payment (−)</option>
+            </select>
+
+            <div class="flex items-center gap-1.5">
+              <label for="filterFromDate" class="text-[11px] text-slate-400">From:</label>
+              <input
+                id="filterFromDate"
+                type="date"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                title="Start date"
+              />
+              <label for="filterToDate" class="text-[11px] text-slate-400">To:</label>
+              <input
+                id="filterToDate"
+                type="date"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                title="End date"
+              />
             </div>
+
+            <input
+              id="filterSearch"
+              type="text"
+              placeholder="Note / source search..."
+              class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-40 sm:w-48"
+            />
+
+            <button
+              type="button"
+              id="clearFiltersBtn"
+              class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-11 gap-8 items-center">
-            
-            <!-- Bride Box -->
-            <div class="md:col-span-5 card-box rounded-3xl p-6 sm:p-8 text-center fade-left">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-900 text-amber-300 flex items-center justify-center border-2 border-amber-500 shadow-lg">
-                    <span class="font-display text-2xl">P</span>
-                </div>
-                <span class="inline-block px-3 py-1 rounded-full bg-red-900/10 text-red-900 font-semibold text-sm mb-2">
-                    सौभाग्यकांक्षिणी वधू
-                </span>
-                <h3 class="font-display text-3xl sm:text-4xl text-royalMaroon mb-4">
-                    आयु० पूजा गुप्ता
-                </h3>
-                <div class="space-y-2.5 text-base sm:text-lg text-stone-800 leading-relaxed border-t border-amber-500/30 pt-4">
-                    <p>
-                        <span class="font-bold text-red-900">सुपौत्री :</span><br>
-                        श्रीमती शारदा देवी एवं स्व० श्री गोरख गुप्ता
-                    </p>
-                    <p>
-                        <span class="font-bold text-red-900">सुपुत्री :</span><br>
-                        श्रीमती पार्वती देवी एवं श्री दीप गुप्ता
-                    </p>
-                    <p class="pt-1 text-red-950 font-semibold">
-                        📍 ग्राम राजगढ़ सेंटर, गोहपुर, असम
-                    </p>
-                </div>
-            </div>
-
-            <!-- Middle Sang Circle -->
-            <div class="md:col-span-1 flex flex-col items-center justify-center my-2 md:my-0 fade-zoom">
-                <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-red-900 to-red-950 border-4 border-amber-400 shadow-xl flex flex-col items-center justify-center text-amber-200 float-box">
-                    <div class="text-xs sm:text-sm tracking-widest text-amber-300 font-semibold">P ♥ G</div>
-                    <div class="font-heading text-2xl sm:text-3xl gold-text leading-none my-0.5">संग</div>
-                    <div class="text-[11px] text-amber-200/80">शुभ बंधन</div>
-                </div>
-            </div>
-
-            <!-- Groom Box -->
-            <div class="md:col-span-5 card-box rounded-3xl p-6 sm:p-8 text-center fade-right">
-                <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-900 text-amber-300 flex items-center justify-center border-2 border-amber-500 shadow-lg">
-                    <span class="font-display text-2xl">G</span>
-                </div>
-                <span class="inline-block px-3 py-1 rounded-full bg-red-900/10 text-red-900 font-semibold text-sm mb-2">
-                    चिरंजीवी वर
-                </span>
-                <h3 class="font-display text-3xl sm:text-4xl text-royalMaroon mb-4">
-                    चि० गणेश कानू
-                </h3>
-                <div class="space-y-2.5 text-base sm:text-lg text-stone-800 leading-relaxed border-t border-amber-500/30 pt-4">
-                    <p>
-                        <span class="font-bold text-red-900">सुपुत्र :</span><br>
-                        श्रीमती उर्मिला कानू एवं स्व० श्री ललन कानू
-                    </p>
-                    <p class="pt-2 text-red-950 font-semibold">
-                        📍 कोच गाँव, विश्वनाथ चारिआली, असम
-                    </p>
-                </div>
-            </div>
+        <!-- Filtered Summary Bar -->
+        <div id="filteredSummaryBar" class="hidden px-4 py-2.5 bg-indigo-950/40 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-300 font-medium" id="filteredSummaryLabel">Filtered Hisab:</span>
+          <div class="flex flex-wrap items-center gap-3 tabular-nums">
+            <span class="text-emerald-400 font-semibold" id="filteredCredit">Aaye: ₹0</span>
+            <span class="text-rose-400 font-semibold" id="filteredDebit">Payment: ₹0</span>
+            <span class="text-white font-bold" id="filteredNet">Net: ₹0</span>
+          </div>
         </div>
 
-        <!-- Swastik Card -->
-        <div class="mt-12 card-box rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto fade-up">
-            <div class="inline-flex items-center gap-3 sm:gap-5 px-6 py-2.5 rounded-2xl bg-red-900 text-amber-200 border-2 border-amber-400 shadow-md mb-5">
-                <span class="text-2xl sm:text-3xl text-amber-400 font-bold">卐</span>
-                <span class="font-heading text-xl sm:text-3xl tracking-wide">के परिणय बन्धन</span>
-                <span class="text-2xl sm:text-3xl text-amber-400 font-bold">卐</span>
-            </div>
-            <p class="text-lg sm:text-2xl text-stone-800 leading-relaxed font-medium">
-                की मधुर बेला पर आपको सादर आमंत्रित करते हैं।<br>
-                कृपया समयानुसार पधारकर युगल दम्पति को आशीष प्रदान करें।
-            </p>
-        </div>
-    </section>
-
-    <!-- Countdown Timer Section -->
-    <section class="py-12 px-4 text-amber-50 relative overflow-hidden bg-maroon">
-        <div class="max-w-4xl mx-auto text-center fade-up">
-            <p class="text-amber-300 text-base sm:text-lg mb-1">शुभ विवाह की मधुर बेला में शेष समय</p>
-            <h3 class="font-heading text-2xl sm:text-4xl gold-text mb-6">12 दिसम्बर 2026 • शनिवार</h3>
-            
-            <div id="timer" class="grid grid-cols-4 gap-2 sm:gap-6 max-w-xl mx-auto">
-                <div class="bg-red-950/70 border border-amber-400/50 rounded-2xl p-3 sm:p-5 shadow-lg">
-                    <div id="days" class="font-display text-2xl sm:text-5xl text-amber-300">00</div>
-                    <div class="text-xs sm:text-base text-amber-100/80 mt-1">दिन</div>
-                </div>
-                <div class="bg-red-950/70 border border-amber-400/50 rounded-2xl p-3 sm:p-5 shadow-lg">
-                    <div id="hours" class="font-display text-2xl sm:text-5xl text-amber-300">00</div>
-                    <div class="text-xs sm:text-base text-amber-100/80 mt-1">घंटे</div>
-                </div>
-                <div class="bg-red-950/70 border border-amber-400/50 rounded-2xl p-3 sm:p-5 shadow-lg">
-                    <div id="minutes" class="font-display text-2xl sm:text-5xl text-amber-300">00</div>
-                    <div class="text-xs sm:text-base text-amber-100/80 mt-1">मिनट</div>
-                </div>
-                <div class="bg-red-950/70 border border-amber-400/50 rounded-2xl p-3 sm:p-5 shadow-lg">
-                    <div id="seconds" class="font-display text-2xl sm:text-5xl text-amber-300">00</div>
-                    <div class="text-xs sm:text-base text-amber-100/80 mt-1">सेकंड</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Events Section -->
-    <section id="events" class="py-16 sm:py-24 px-4 sm:px-8 max-w-6xl mx-auto">
-        
-        <div class="text-center mb-12 fade-up">
-            <p class="font-heading text-lg sm:text-xl text-red-900 mb-1">!! श्री गणेशाय नमः !!</p>
-            <div class="inline-flex items-center gap-3 px-6 py-2 rounded-2xl border-2 border-red-900 bg-amber-50 shadow-sm">
-                <span class="text-xl sm:text-2xl text-red-800 font-bold">卐</span>
-                <h2 class="font-heading text-3xl sm:text-5xl text-royalMaroon">वैवाहिक कार्यक्रम</h2>
-                <span class="text-xl sm:text-2xl text-red-800 font-bold">卐</span>
-            </div>
+        <!-- Full Ledger View -->
+        <div id="ledgerView" class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 bg-slate-950/60 text-[11px] uppercase tracking-wider text-slate-400">
+                <th class="py-3 px-4">Date</th>
+                <th class="py-3 px-4">Source</th>
+                <th class="py-3 px-4">Type</th>
+                <th class="py-3 px-4">Note / Detail</th>
+                <th class="py-3 px-4 text-right">Amount</th>
+                <th class="py-3 px-4 text-right">Source Bal</th>
+                <th class="py-3 px-4 text-right">Total Bal</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="ledgerTableBody" class="divide-y divide-slate-800/80 text-sm"></tbody>
+          </table>
+          <div id="ledgerEmptyState" class="hidden py-12 px-4 text-center">
+            <p class="text-slate-400 text-sm">Abhi koi entry nahi hai. Upar <strong class="text-emerald-400">+ Pese Aaye / ₹0</strong>, <strong class="text-amber-400">🔧 Repairing</strong>, ya <strong class="text-rose-400">− Payment</strong> button se shuru karein.</p>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            <!-- Lagan -->
-            <div class="card-box rounded-3xl p-6 text-center hover:-translate-y-2 transition-transform duration-300 fade-up">
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-100 border border-amber-400 flex items-center justify-center text-2xl shadow-inner">
-                    🪔
-                </div>
-                <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon mb-2">शुभ लगन</h3>
-                <div class="w-12 h-0.5 bg-amber-500 mx-auto my-3"></div>
-                <p class="text-lg font-semibold text-red-900">मंगलवार</p>
-                <p class="text-xl font-bold text-stone-900 mt-1">दिनांक 8 दिसम्बर</p>
-                <p class="text-lg font-bold text-amber-800">2026</p>
-            </div>
+        <!-- Date-Wise Summary View -->
+        <div id="dateSummaryView" class="hidden p-4 space-y-3">
+          <div id="dateSummaryContainer" class="space-y-3"></div>
+          <div id="dateSummaryEmptyState" class="hidden py-10 text-center text-sm text-slate-400">
+            Selected filter ke liye koi date-wise record nahi mila.
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
 
-            <!-- Haldi -->
-            <div class="card-box rounded-3xl p-6 text-center hover:-translate-y-2 transition-transform duration-300 fade-up" style="transition-delay: 100ms;">
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-yellow-100 border border-yellow-500 flex items-center justify-center text-2xl shadow-inner">
-                    🌼
-                </div>
-                <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon mb-2">हल्दी-मटकोर</h3>
-                <div class="w-12 h-0.5 bg-amber-500 mx-auto my-3"></div>
-                <p class="text-lg font-semibold text-red-900">शुक्रवार</p>
-                <p class="text-xl font-bold text-stone-900 mt-1">दिनांक 11 दिसम्बर</p>
-                <p class="text-lg font-bold text-amber-800">2026</p>
-            </div>
+  <!-- MODAL: ADD / EDIT RECEIVE OR REPAIRING ENTRY -->
+  <div id="entryModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 id="entryModalTitle" class="text-base font-bold text-white">Pese Aaye / ₹0 Entry</h3>
+        <button type="button" id="closeEntryModalBtn" class="text-slate-400 hover:text-white text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+      <form id="entryForm" class="p-5 space-y-4">
+        <input type="hidden" id="editEntryId" value="" />
 
-            <!-- Main Wedding -->
-            <div class="rounded-3xl p-6 text-center text-amber-50 border-2 border-amber-300 shadow-2xl relative overflow-hidden hover:-translate-y-2 transition-transform duration-300 fade-up bg-maroon" style="transition-delay: 200ms;">
-                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-amber-400 text-red-950 text-xs font-bold">
-                    मुख्य समारोह
-                </span>
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-amber-400/20 border border-amber-300 flex items-center justify-center text-2xl">
-                    🔥
-                </div>
-                <h3 class="font-heading text-2xl sm:text-3xl gold-text mb-2">शुभ विवाह</h3>
-                <div class="w-12 h-0.5 bg-amber-400 mx-auto my-3"></div>
-                <p class="text-lg font-semibold text-amber-200">शनिवार</p>
-                <p class="text-xl font-bold text-white mt-1">दिनांक 12 दिसम्बर</p>
-                <p class="text-lg font-bold text-amber-300">2026</p>
-            </div>
-
-            <!-- Vidai -->
-            <div class="card-box rounded-3xl p-6 text-center hover:-translate-y-2 transition-transform duration-300 fade-up" style="transition-delay: 300ms;">
-                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-rose-100 border border-rose-400 flex items-center justify-center text-2xl shadow-inner">
-                    💐
-                </div>
-                <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon mb-2">विदाई</h3>
-                <div class="w-12 h-0.5 bg-amber-500 mx-auto my-3"></div>
-                <p class="text-lg font-semibold text-red-900">रविवार</p>
-                <p class="text-xl font-bold text-stone-900 mt-1">दिनांक 13 दिसम्बर</p>
-                <p class="text-lg font-bold text-amber-800">2026</p>
-            </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Source Chunein</label>
+          <select
+            id="entrySource"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <option value="Fly Pay">Fly Pay (Source)</option>
+            <option value="Deal N Pay">Deal N Pay (Source)</option>
+            <option value="Soul Pay">Soul Pay (Source)</option>
+            <option value="Airtel">Airtel</option>
+            <option value="Jio">Jio</option>
+            <option value="Vi">Vi</option>
+            <option value="Repairing">Repairing</option>
+            <option value="Other">Other (Cash)</option>
+          </select>
         </div>
 
-        <!-- Venue Location Box -->
-        <div class="mt-12 card-box rounded-3xl p-6 sm:p-8 text-center max-w-2xl mx-auto fade-up">
-            <div class="flex items-center justify-center gap-3 text-2xl sm:text-3xl mb-2">
-                <span>🎺</span>
-                <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon">–: वैवाहिक स्थल :–</h3>
-                <span>🥁</span>
-            </div>
-            <p class="text-xl sm:text-2xl font-bold text-stone-900 mt-2">
-                ग्राम राजगढ़ सेंटर, गोहपुर, असम
-            </p>
-            <div class="mt-4">
-                <a href="https://www.google.com/maps/search/?api=1&query=26.952111,93.591611" target="_blank" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-red-900 hover:bg-red-800 text-amber-100 font-medium text-sm sm:text-base transition shadow-md">
-                    <span>📍 Google Map पर स्थान देखें</span>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Bal Manuhar Section -->
-    <section class="py-12 px-4 sm:px-8 max-w-4xl mx-auto">
-        <div class="rounded-3xl p-6 sm:p-10 text-center border-2 border-amber-400 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 shadow-xl relative fade-zoom">
-            <span class="inline-block px-4 py-1 rounded-full bg-red-900 text-amber-200 text-sm sm:text-base font-heading mb-4">
-                ✨ बाल मनुहार ✨
-            </span>
-            <blockquote class="text-xl sm:text-3xl text-royalMaroon leading-relaxed font-medium italic">
-                “फलक से चाँद उतरेगा, सितारे मुस्कुरायेंगे,<br>
-                हमें खुशी तब होगी, जब आप मेरी बुआ की शादी में आयेंगे...”
-            </blockquote>
-            <p class="mt-4 font-heading text-xl sm:text-2xl text-red-900">
-                — आरव गुप्ता
-            </p>
-        </div>
-    </section>
-
-    <!-- Family Details Section -->
-    <section id="family" class="py-16 sm:py-20 px-4 sm:px-8 max-w-5xl mx-auto">
-        
-        <div class="text-center mb-12 fade-up">
-            <span class="text-amber-700 font-semibold tracking-widest text-sm uppercase">॥ स्नेहीजन ॥</span>
-            <h2 class="font-heading text-3xl sm:text-5xl text-royalMaroon mt-1">स्वागताकांक्षी परिवार</h2>
-            <div class="line-divider mt-3">
-                <span class="text-amber-600 text-xl">❖</span>
-            </div>
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="entryAmount" class="block text-xs font-medium text-slate-300">Amount (₹) — 0 bhi daal sakte hain</label>
+            <button type="button" id="quickZeroBtn" class="text-xs px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer">
+              Set ₹0 (Aaj nahi mangaya)
+            </button>
+          </div>
+          <input
+            id="entryAmount"
+            type="number"
+            min="0"
+            step="1"
+            required
+            placeholder="e.g. 2000 ya 0"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 tabular-nums"
+          />
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-            
-            <!-- Darshanabhilashi Box -->
-            <div class="card-box rounded-3xl p-6 sm:p-8 fade-left">
-                <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon border-b-2 border-amber-400/50 pb-3 mb-5 flex items-center gap-2">
-                    <span>🪔</span> दर्शनाभिलाषी :
-                </h3>
-                <ul class="space-y-3 text-base sm:text-lg text-stone-800 leading-relaxed">
-                    <li>
-                        <span class="font-bold text-red-900">दादा –</span> स्व० गोरख गुप्ता – <span class="font-bold text-red-900">दादी –</span> श्रद्धा गुप्ता, <span class="font-bold text-red-900">दादा –</span> सुभाष, ध्रुव
-                    </li>
-                    <li>
-                        <span class="font-bold text-red-900">चाचा –</span> विनय, मनोज, अमित, संजीव, गुड्डू
-                    </li>
-                    <li>
-                        <span class="font-bold text-red-900">भाई –</span> पंकज गुप्ता, <span class="font-bold text-red-900">भाभी –</span> राखी गुप्ता
-                    </li>
-                    <li>
-                        <span class="font-bold text-red-900">बहन –</span> सोनाली गुप्ता
-                    </li>
-                </ul>
-            </div>
-
-            <!-- Vinit & Preshak Box -->
-            <div class="flex flex-col gap-6 fade-right">
-                
-                <div class="card-box rounded-3xl p-6 sm:p-8 text-center flex-1 flex flex-col justify-center">
-                    <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon mb-2">विनीत :</h3>
-                    <p class="text-lg sm:text-xl font-bold text-stone-900 leading-relaxed">
-                        समस्त गुप्ता परिवार<br>
-                        एवं सम्बन्धी व मित्रगण
-                    </p>
-                </div>
-
-                <div class="card-box rounded-3xl p-6 sm:p-8 text-center flex-1 flex flex-col justify-center">
-                    <h3 class="font-heading text-2xl sm:text-3xl text-royalMaroon mb-2">प्रेषक :</h3>
-                    <p class="text-xl sm:text-2xl font-bold text-red-950">श्री दीप गुप्ता</p>
-                    <p class="text-base sm:text-lg text-stone-800 mt-1">ग्राम राजगढ़ सेंटर, गोहपुर, असम</p>
-                    
-                    <div class="mt-4 pt-3 border-t border-amber-400/40 flex flex-wrap items-center justify-center gap-3">
-                        <span class="font-bold text-red-900 text-base sm:text-lg">मो० :</span>
-                        <a href="tel:9716969796" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-900 text-amber-100 hover:bg-red-800 text-sm sm:text-base font-semibold transition shadow">
-                            📞 9716969796
-                        </a>
-                        <a href="tel:7053030870" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-900 text-amber-100 hover:bg-red-800 text-sm sm:text-base font-semibold transition shadow">
-                            📞 7053030870
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer Section -->
-    <footer class="relative py-20 sm:py-28 px-4 text-center text-amber-50 overflow-hidden bg-maroon">
-        
-        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-10">
-            <svg class="w-[460px] h-[460px] sm:w-[640px] sm:h-[640px] spin-reverse text-amber-300" viewBox="0 0 200 200" fill="none" stroke="currentColor">
-                <circle cx="100" cy="100" r="90" stroke-width="1"/>
-                <circle cx="100" cy="100" r="70" stroke-width="0.8" stroke-dasharray="4 4"/>
-                <polygon points="100,15 125,75 185,100 125,125 100,185 75,125 15,100 75,75" fill="none" stroke-width="0.8"/>
-            </svg>
+        <div>
+          <label for="entryDate" class="block text-xs font-medium text-slate-300 mb-1.5">Date Chunein (Calendar se koi bhi tarikh)</label>
+          <input
+            id="entryDate"
+            type="date"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+          />
         </div>
 
-        <div class="relative z-10 max-w-2xl mx-auto flex flex-col items-center fade-zoom">
-            
-            <!-- Namaskar Hands SVG -->
-            <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-b from-amber-400/20 to-red-950/70 border-2 border-amber-400/70 flex items-center justify-center p-4 shadow-2xl glow mb-6">
-                <svg viewBox="0 0 200 200" class="w-full h-full">
-                    <defs>
-                        <linearGradient id="namaskarGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFF5C0"/>
-                            <stop offset="50%" stop-color="#FFD700"/>
-                            <stop offset="100%" stop-color="#B8860B"/>
-                        </linearGradient>
-                    </defs>
-                    <g stroke="#FFD700" stroke-width="2" stroke-linecap="round" opacity="0.7">
-                        <line x1="100" y1="14" x2="100" y2="28"/>
-                        <line x1="65" y1="24" x2="72" y2="36"/>
-                        <line x1="135" y1="24" x2="128" y2="36"/>
-                        <line x1="42" y1="48" x2="54" y2="56"/>
-                        <line x1="158" y1="48" x2="146" y2="56"/>
-                    </g>
-                    <path d="M98 38 C90 42, 76 78, 72 115 C70 132, 78 148, 96 154 L98 38 Z" fill="url(#namaskarGold)" stroke="#780A18" stroke-width="1.5"/>
-                    <path d="M102 38 C110 42, 124 78, 128 115 C130 132, 122 148, 104 154 L102 38 Z" fill="url(#namaskarGold)" stroke="#780A18" stroke-width="1.5"/>
-                    <path d="M84 95 C72 104, 70 124, 82 136" stroke="#FFF5C0" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <path d="M116 95 C128 104, 130 124, 118 136" stroke="#FFF5C0" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <rect x="66" y="152" width="32" height="8" rx="4" fill="#FFD700" stroke="#780A18" stroke-width="1.2"/>
-                    <rect x="102" y="152" width="32" height="8" rx="4" fill="#FFD700" stroke="#780A18" stroke-width="1.2"/>
-                    <path d="M62 160 L96 160 L92 184 L54 184 Z" fill="#B8860B" opacity="0.9"/>
-                    <path d="M104 160 L138 160 L146 184 L108 184 Z" fill="#B8860B" opacity="0.9"/>
-                </svg>
-            </div>
-
-            <h2 class="font-heading text-3xl sm:text-5xl gold-text mb-3">
-                🙏 सादर नमस्कार 🙏
-            </h2>
-            <p class="font-heading text-xl sm:text-2xl text-amber-200 tracking-wide mb-4">
-                आपके आगमन की प्रतीक्षा में — समस्त गुप्ता परिवार
-            </p>
-            <div class="line-divider w-full max-w-xs my-3">
-                <span class="text-amber-300">✦</span>
-            </div>
-            <p class="text-amber-100/85 text-base sm:text-lg max-w-md leading-relaxed">
-                आयु० पूजा गुप्ता एवं चि० गणेश कानू के शुभ विवाह में पधारकर हमें अनुग्रहीत करें।
-            </p>
-
-            <a href="#" class="mt-8 inline-flex items-center gap-2 px-6 py-2.5 rounded-full border border-amber-400/60 bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 text-sm sm:text-base transition">
-                <span>↑ ऊपर जाएं (श्री गणेशाय नमः)</span>
-            </a>
+        <div>
+          <label for="entryNote" class="block text-xs font-medium text-slate-300 mb-1.5">Note / Detail (Optional)</label>
+          <input
+            id="entryNote"
+            type="text"
+            placeholder="e.g. Subah ka load, Display repair, ya Nahi mangaya"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          />
         </div>
-    </footer>
 
-    <!-- JavaScript Code -->
-    <script>
-        // Scroll animation when scrolling down
-        function checkScroll() {
-            var boxes = document.querySelectorAll(".fade-up, .fade-left, .fade-right, .fade-zoom");
-            var screenHeight = window.innerHeight;
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancelEntryBtn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold cursor-pointer">
+            Save Entry
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-            for (var i = 0; i < boxes.length; i++) {
-                var boxTop = boxes[i].getBoundingClientRect().top;
-                if (boxTop < screenHeight - 40) {
-                    boxes[i].classList.add("show");
-                }
+  <!-- MODAL: PAYMENT (DEDUCT FROM SELECTED SOURCE) -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Payment / Record se Katein</h3>
+        <button type="button" id="closePaymentModalBtn" class="text-slate-400 hover:text-white text-lg px-2 cursor-pointer">&times;</button>
+      </div>
+      <form id="paymentForm" class="p-5 space-y-4">
+        <input type="hidden" id="editPaymentId" value="" />
+        <input type="hidden" id="paymentSourceInput" value="Fly Pay" />
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-2">Kis Account se Payment Katna Hai?</label>
+          <div id="paymentSourcePicker" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div>
+          <label for="paymentAmount" class="block text-xs font-medium text-slate-300 mb-1.5">Kitna Payment Karna Hai (₹)</label>
+          <input
+            id="paymentAmount"
+            type="number"
+            min="1"
+            step="1"
+            required
+            placeholder="e.g. 1500"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 tabular-nums"
+          />
+          <p id="paymentBalanceHint" class="text-xs text-slate-400 mt-1">Available balance: ₹0</p>
+        </div>
+
+        <div>
+          <label for="paymentDate" class="block text-xs font-medium text-slate-300 mb-1.5">Date Chunein (Calendar se koi bhi tarikh)</label>
+          <input
+            id="paymentDate"
+            type="date"
+            required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
+          />
+        </div>
+
+        <div>
+          <label for="paymentNote" class="block text-xs font-medium text-slate-300 mb-1.5">Note / Kisliye Payment (Optional)</label>
+          <input
+            id="paymentNote"
+            type="text"
+            placeholder="e.g. Party ko bheja, Bank transfer"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-rose-500"
+          />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="cancelPaymentBtn" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold cursor-pointer">
+            Deduct &amp; Save
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DELETE CONFIRMATION -->
+  <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl p-5 space-y-4">
+      <h3 class="text-base font-bold text-white">Entry Delete Karein?</h3>
+      <p id="deleteModalText" class="text-sm text-slate-400">Kya aap sach me yeh entry hatana chahte hain? Balance automatically update ho jayega.</p>
+      <div class="flex gap-2">
+        <button type="button" id="cancelDeleteBtn" class="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium cursor-pointer">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-semibold cursor-pointer">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastEl" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-medium shadow-xl"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const AUTH_ID = 'Devender';
+      const AUTH_PASS = 'Sardar@123';
+      const STORAGE_KEY = 'devender_hisab_ledger_v1';
+
+      const SOURCES = [
+        { name: 'Fly Pay', tag: 'Source', badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30' },
+        { name: 'Deal N Pay', tag: 'Source', badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+        { name: 'Soul Pay', tag: 'Source', badge: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30' },
+        { name: 'Airtel', tag: 'Telecom', badge: 'bg-red-500/15 text-red-300 border-red-500/30' },
+        { name: 'Jio', tag: 'Telecom', badge: 'bg-blue-500/15 text-blue-300 border-blue-500/30' },
+        { name: 'Vi', tag: 'Telecom', badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30' },
+        { name: 'Repairing', tag: 'Service', badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+        { name: 'Other', tag: 'Cash', badge: 'bg-teal-500/15 text-teal-300 border-teal-500/30' }
+      ];
+
+      const PAYMENT_SOURCES = ['Fly Pay', 'Deal N Pay', 'Soul Pay', 'Airtel', 'Jio', 'Vi', 'Other'];
+
+      // Session-only auth state: ALWAYS false on page refresh
+      let isAuthenticated = false;
+      let entries = [];
+      let currentTab = 'ledger';
+      let pendingDeleteId = null;
+
+      function getLocalDateStr(offsetDays = 0) {
+        const d = new Date();
+        d.setDate(d.getDate() + offsetDays);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatINR(num) {
+        const sign = num < 0 ? '-' : '';
+        return sign + '₹' + Math.abs(Math.round(num)).toLocaleString('en-IN');
+      }
+
+      function formatDisplayDate(dateStr) {
+        if (!dateStr) return '';
+        const parts = dateStr.split('-');
+        if (parts.length !== 3) return dateStr;
+        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+      }
+
+      function loadEntries() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) entries = parsed;
+          }
+        } catch (e) {
+          entries = [];
+        }
+      }
+
+      function saveEntries() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+        } catch (e) {
+          // Ignore storage quota errors in restricted environments
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toastEl');
+        toast.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 2800);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      // Compute chronological running balances from starting se
+      function computeLedger() {
+        const sortedAsc = [...entries].sort((a, b) => {
+          if (a.date !== b.date) return a.date.localeCompare(b.date);
+          return (a.createdAt || 0) - (b.createdAt || 0);
+        });
+
+        const sourceBal = {};
+        SOURCES.forEach(s => { sourceBal[s.name] = 0; });
+        let totalBal = 0;
+        let totalCredit = 0;
+        let totalDebit = 0;
+
+        const enriched = sortedAsc.map(item => {
+          const amt = Number(item.amount) || 0;
+          if (item.type === 'credit') {
+            sourceBal[item.source] = (sourceBal[item.source] || 0) + amt;
+            totalBal += amt;
+            totalCredit += amt;
+          } else {
+            sourceBal[item.source] = (sourceBal[item.source] || 0) - amt;
+            totalBal -= amt;
+            totalDebit += amt;
+          }
+          return {
+            ...item,
+            amount: amt,
+            runningSourceBal: sourceBal[item.source],
+            runningTotalBal: totalBal
+          };
+        });
+
+        return {
+          enrichedAsc: enriched,
+          enrichedDesc: [...enriched].reverse(),
+          sourceBal,
+          totalBal,
+          totalCredit,
+          totalDebit
+        };
+      }
+
+      function getFilteredEntries(enrichedDesc) {
+        const src = document.getElementById('filterSource').value;
+        const type = document.getElementById('filterType').value;
+        const fromDate = document.getElementById('filterFromDate').value;
+        const toDate = document.getElementById('filterToDate').value;
+        const q = document.getElementById('filterSearch').value.trim().toLowerCase();
+
+        return enrichedDesc.filter(item => {
+          if (src !== 'ALL' && item.source !== src) return false;
+          if (type !== 'ALL' && item.type !== type) return false;
+          if (fromDate && item.date < fromDate) return false;
+          if (toDate && item.date > toDate) return false;
+          if (q) {
+            const hay = `${item.source} ${item.note || ''} ${item.date}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderApp() {
+        if (!isAuthenticated) return;
+
+        const { enrichedDesc, sourceBal, totalBal, totalCredit, totalDebit } = computeLedger();
+        const today = getLocalDateStr(0);
+
+        let todayCredit = 0;
+        let todayDebit = 0;
+        entries.forEach(e => {
+          if (e.date === today) {
+            if (e.type === 'credit') todayCredit += Number(e.amount) || 0;
+            else todayDebit += Number(e.amount) || 0;
+          }
+        });
+
+        document.getElementById('kpiNetBalance').textContent = formatINR(totalBal);
+        document.getElementById('kpiEntryCount').textContent = `${entries.length} total entries`;
+        document.getElementById('kpiTotalCredit').textContent = formatINR(totalCredit);
+        document.getElementById('kpiTodayCredit').textContent = `Aaj: ${formatINR(todayCredit)}`;
+        document.getElementById('kpiTotalDebit').textContent = formatINR(totalDebit);
+        document.getElementById('kpiTodayDebit').textContent = `Aaj: ${formatINR(todayDebit)}`;
+
+        // Render source cards
+        const grid = document.getElementById('sourceCardsGrid');
+        const activeFilterSrc = document.getElementById('filterSource').value;
+        grid.innerHTML = SOURCES.map(s => {
+          const bal = sourceBal[s.name] || 0;
+          const isSelected = activeFilterSrc === s.name;
+          return `
+            <button
+              type="button"
+              data-filter-source="${escapeHtml(s.name)}"
+              class="text-left p-3.5 rounded-2xl border transition cursor-pointer ${
+                isSelected
+                  ? 'bg-indigo-950/60 border-indigo-500 ring-1 ring-indigo-500'
+                  : 'bg-slate-900 border-slate-800 hover:border-slate-700'
+              }"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-semibold text-white truncate">${escapeHtml(s.name)}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded border ${s.badge}">${escapeHtml(s.tag)}</span>
+              </div>
+              <div class="text-lg font-bold mt-2 tabular-nums ${bal < 0 ? 'text-rose-400' : 'text-white'}">
+                ${formatINR(bal)}
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        // Bind source card clicks
+        grid.querySelectorAll('[data-filter-source]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-filter-source');
+            const sel = document.getElementById('filterSource');
+            sel.value = sel.value === name ? 'ALL' : name;
+            renderApp();
+          });
+        });
+
+        const filtered = getFilteredEntries(enrichedDesc);
+        const isFiltered = (
+          document.getElementById('filterSource').value !== 'ALL' ||
+          document.getElementById('filterType').value !== 'ALL' ||
+          document.getElementById('filterFromDate').value !== '' ||
+          document.getElementById('filterToDate').value !== '' ||
+          document.getElementById('filterSearch').value.trim() !== ''
+        );
+        const bar = document.getElementById('filteredSummaryBar');
+        if (isFiltered) {
+          let fCredit = 0;
+          let fDebit = 0;
+          filtered.forEach(item => {
+            if (item.type === 'credit') fCredit += item.amount;
+            else fDebit += item.amount;
+          });
+          document.getElementById('filteredSummaryLabel').textContent = `Filtered Hisab (${filtered.length} entries):`;
+          document.getElementById('filteredCredit').textContent = `Aaye: +${formatINR(fCredit)}`;
+          document.getElementById('filteredDebit').textContent = `Payment: −${formatINR(fDebit)}`;
+          document.getElementById('filteredNet').textContent = `Net: ${formatINR(fCredit - fDebit)}`;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+        renderLedgerTable(filtered);
+        renderDateSummary(filtered);
+      }
+
+      function renderLedgerTable(items) {
+        const tbody = document.getElementById('ledgerTableBody');
+        const empty = document.getElementById('ledgerEmptyState');
+
+        if (items.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        const sourceMap = {};
+        SOURCES.forEach(s => { sourceMap[s.name] = s; });
+
+        tbody.innerHTML = items.map(item => {
+          const sInfo = sourceMap[item.source] || { badge: 'bg-slate-700 text-slate-200 border-slate-600' };
+          const isZero = item.type === 'credit' && item.amount === 0;
+          const typeBadge = item.type === 'debit'
+            ? '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">Payment (−)</span>'
+            : isZero
+              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-700/60 text-slate-300 border border-slate-600">₹0 Nil</span>'
+              : '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Aaye (+)</span>';
+
+          const amtText = item.type === 'debit'
+            ? `<span class="text-rose-400 font-bold">−${formatINR(item.amount)}</span>`
+            : isZero
+              ? `<span class="text-slate-400 font-medium">₹0</span>`
+              : `<span class="text-emerald-400 font-bold">+${formatINR(item.amount)}</span>`;
+
+          return `
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="py-3 px-4 whitespace-nowrap text-xs sm:text-sm text-slate-300">${formatDisplayDate(item.date)}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class="inline-flex px-2.5 py-0.5 rounded-lg text-xs font-semibold border ${sInfo.badge}">${escapeHtml(item.source)}</span>
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap">${typeBadge}</td>
+              <td class="py-3 px-4 text-xs sm:text-sm text-slate-300 max-w-xs truncate" title="${escapeHtml(item.note)}">${escapeHtml(item.note || '—')}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-right tabular-nums">${amtText}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-right tabular-nums text-xs sm:text-sm text-slate-300">${formatINR(item.runningSourceBal)}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-right tabular-nums text-xs sm:text-sm font-semibold text-white">${formatINR(item.runningTotalBal)}</td>
+              <td class="py-3 px-4 whitespace-nowrap text-right space-x-1.5">
+                <button type="button" data-edit-id="${escapeHtml(item.id)}" class="text-xs px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-indigo-300 cursor-pointer">Edit</button>
+                <button type="button" data-del-id="${escapeHtml(item.id)}" class="text-xs px-2 py-1 rounded bg-slate-800 hover:bg-rose-900/60 text-rose-300 cursor-pointer">Del</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('[data-edit-id]').forEach(btn => {
+          btn.addEventListener('click', () => openEditById(btn.getAttribute('data-edit-id')));
+        });
+        tbody.querySelectorAll('[data-del-id]').forEach(btn => {
+          btn.addEventListener('click', () => openDeleteConfirm(btn.getAttribute('data-del-id')));
+        });
+      }
+
+      function renderDateSummary(items) {
+        const container = document.getElementById('dateSummaryContainer');
+        const empty = document.getElementById('dateSummaryEmptyState');
+
+        if (items.length === 0) {
+          container.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+
+        const byDate = {};
+        items.forEach(item => {
+          if (!byDate[item.date]) {
+            byDate[item.date] = {
+              date: item.date,
+              credit: 0,
+              debit: 0,
+              sources: {},
+              count: 0
+            };
+          }
+          const grp = byDate[item.date];
+          grp.count += 1;
+          if (!grp.sources[item.source]) grp.sources[item.source] = { credit: 0, debit: 0, hasZero: false };
+
+          if (item.type === 'credit') {
+            grp.credit += item.amount;
+            grp.sources[item.source].credit += item.amount;
+            if (item.amount === 0) grp.sources[item.source].hasZero = true;
+          } else {
+            grp.debit += item.amount;
+            grp.sources[item.source].debit += item.amount;
+          }
+        });
+
+        const datesDesc = Object.keys(byDate).sort((a, b) => b.localeCompare(a));
+
+        container.innerHTML = datesDesc.map(d => {
+          const g = byDate[d];
+          const net = g.credit - g.debit;
+          const chips = Object.keys(g.sources).map(src => {
+            const st = g.sources[src];
+            const parts = [];
+            if (st.credit > 0 || (st.hasZero && st.credit === 0 && st.debit === 0)) {
+              parts.push(`<span class="text-emerald-300">+${formatINR(st.credit)}</span>`);
             }
-        }
-
-        window.addEventListener("scroll", checkScroll);
-        window.addEventListener("load", checkScroll);
-
-        // Countdown timer for 12 December 2026
-        var weddingTime = new Date("December 12, 2026 19:00:00").getTime();
-
-        function startTimer() {
-            var currentTime = new Date().getTime();
-            var timeLeft = weddingTime - currentTime;
-
-            if (timeLeft <= 0) {
-                document.getElementById("timer").innerHTML = '<div class="col-span-4 py-4 px-6 rounded-2xl bg-amber-400/20 border border-amber-300 text-amber-200 font-heading text-2xl sm:text-3xl">शुभ विवाह संपन्न — मंगलमय शुभकामनाएँ!</div>';
-                return;
+            if (st.debit > 0) {
+              parts.push(`<span class="text-rose-300">−${formatINR(st.debit)}</span>`);
             }
+            return `
+              <div class="px-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-xs flex items-center gap-2">
+                <span class="font-semibold text-slate-200">${escapeHtml(src)}</span>
+                <span class="tabular-nums">${parts.join(' / ')}</span>
+              </div>
+            `;
+          }).join('');
 
-            var d = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-            var h = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            var m = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-            var s = Math.floor((timeLeft % (1000 * 60)) / 1000);
+          return `
+            <div class="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="text-sm font-bold text-white">${formatDisplayDate(g.date)}</span>
+                  <span class="text-xs text-slate-500">(${g.count} entries)</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm tabular-nums">
+                  <span class="text-emerald-400 font-semibold">Aaye: +${formatINR(g.credit)}</span>
+                  <span class="text-rose-400 font-semibold">Payment: −${formatINR(g.debit)}</span>
+                  <span class="px-2.5 py-0.5 rounded-lg font-bold ${net >= 0 ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">
+                    Net: ${formatINR(net)}
+                  </span>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2">${chips}</div>
+            </div>
+          `;
+        }).join('');
+      }
 
-            if (d < 10) d = "0" + d;
-            if (h < 10) h = "0" + h;
-            if (m < 10) m = "0" + m;
-            if (s < 10) s = "0" + s;
+      // Modal Helpers
+      function openEntryModal(defaultSource = 'Fly Pay', editItem = null) {
+        document.getElementById('editEntryId').value = editItem ? editItem.id : '';
+        document.getElementById('entryModalTitle').textContent = editItem ? 'Entry Edit Karein' : (defaultSource === 'Repairing' ? 'Repairing Pese Entry' : 'Pese Aaye / ₹0 Entry');
+        document.getElementById('entrySource').value = editItem ? editItem.source : defaultSource;
+        document.getElementById('entryAmount').value = editItem ? editItem.amount : '';
+        document.getElementById('entryDate').value = editItem ? editItem.date : getLocalDateStr(0);
+        document.getElementById('entryNote').value = editItem ? (editItem.note || '') : '';
+        document.getElementById('entryModal').classList.remove('hidden');
+      }
 
-            document.getElementById("days").innerText = d;
-            document.getElementById("hours").innerText = h;
-            document.getElementById("minutes").innerText = m;
-            document.getElementById("seconds").innerText = s;
+      function closeEntryModal() {
+        document.getElementById('entryModal').classList.add('hidden');
+      }
+
+      function renderPaymentSourcePicker(selectedSource) {
+        const { sourceBal } = computeLedger();
+        const picker = document.getElementById('paymentSourcePicker');
+        document.getElementById('paymentSourceInput').value = selectedSource;
+
+        picker.innerHTML = PAYMENT_SOURCES.map(name => {
+          const bal = sourceBal[name] || 0;
+          const active = name === selectedSource;
+          return `
+            <button
+              type="button"
+              data-pay-src="${escapeHtml(name)}"
+              class="p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                active
+                  ? 'bg-rose-950/60 border-rose-500 ring-1 ring-rose-500'
+                  : 'bg-slate-800 border-slate-700 hover:border-slate-600'
+              }"
+            >
+              <div class="text-xs font-semibold text-white">${escapeHtml(name)}</div>
+              <div class="text-[11px] tabular-nums mt-0.5 ${bal < 0 ? 'text-rose-400' : 'text-slate-300'}">${formatINR(bal)}</div>
+            </button>
+          `;
+        }).join('');
+
+        document.getElementById('paymentBalanceHint').textContent = `Available balance (${selectedSource}): ${formatINR(sourceBal[selectedSource] || 0)}`;
+
+        picker.querySelectorAll('[data-pay-src]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            renderPaymentSourcePicker(btn.getAttribute('data-pay-src'));
+          });
+        });
+      }
+
+      function openPaymentModal(editItem = null) {
+        document.getElementById('editPaymentId').value = editItem ? editItem.id : '';
+        const src = editItem ? editItem.source : 'Fly Pay';
+        renderPaymentSourcePicker(src);
+        document.getElementById('paymentAmount').value = editItem ? editItem.amount : '';
+        document.getElementById('paymentDate').value = editItem ? editItem.date : getLocalDateStr(0);
+        document.getElementById('paymentNote').value = editItem ? (editItem.note || '') : '';
+        document.getElementById('paymentModal').classList.remove('hidden');
+      }
+
+      function closePaymentModal() {
+        document.getElementById('paymentModal').classList.add('hidden');
+      }
+
+      function openEditById(id) {
+        const item = entries.find(e => e.id === id);
+        if (!item) return;
+        if (item.type === 'debit') {
+          openPaymentModal(item);
+        } else {
+          openEntryModal(item.source, item);
         }
+      }
 
-        startTimer();
-        setInterval(startTimer, 1000);
+      function openDeleteConfirm(id) {
+        pendingDeleteId = id;
+        document.getElementById('deleteModal').classList.remove('hidden');
+      }
 
-        // Falling flower petals effect
-        var canvas = document.getElementById("petals");
-        var ctx = canvas.getContext("2d");
+      function closeDeleteConfirm() {
+        pendingDeleteId = null;
+        document.getElementById('deleteModal').classList.add('hidden');
+      }
 
-        function setCanvasSize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
+      function exportCsv() {
+        const { enrichedAsc } = computeLedger();
+        if (enrichedAsc.length === 0) {
+          showToast('Export karne ke liye koi entry nahi hai.');
+          return;
         }
-        setCanvasSize();
-        window.addEventListener("resize", setCanvasSize);
+        const headers = ['Date', 'Source', 'Type', 'Amount', 'Note', 'SourceBalance', 'TotalBalance'];
+        const rows = enrichedAsc.map(r => [
+          r.date,
+          `"${(r.source || '').replace(/"/g, '""')}"`,
+          r.type === 'debit' ? 'Payment' : 'Received',
+          r.type === 'debit' ? -r.amount : r.amount,
+          `"${(r.note || '').replace(/"/g, '""')}"`,
+          r.runningSourceBal,
+          r.runningTotalBal
+        ].join(','));
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `devender_hisab_ledger_${getLocalDateStr(0)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('CSV download ho gayi!');
+      }
 
-        var colors = [
-            "rgba(255, 183, 3, 0.55)",
-            "rgba(251, 133, 0, 0.50)",
-            "rgba(220, 38, 38, 0.40)",
-            "rgba(255, 215, 0, 0.50)"
-        ];
-
-        var totalPetals = window.innerWidth < 640 ? 18 : 30;
-        var petalList = [];
-
-        for (var i = 0; i < totalPetals; i++) {
-            petalList.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                size: Math.random() * 6 + 4,
-                speedY: Math.random() * 0.9 + 0.4,
-                speedX: Math.random() * 0.8 - 0.4,
-                angle: Math.random() * Math.PI * 2,
-                spin: (Math.random() - 0.5) * 0.03,
-                color: colors[Math.floor(Math.random() * colors.length)]
-            });
+      // Event Listeners
+      document.getElementById('togglePassBtn').addEventListener('click', () => {
+        const inp = document.getElementById('loginPass');
+        const btn = document.getElementById('togglePassBtn');
+        if (inp.type === 'password') {
+          inp.type = 'text';
+          btn.textContent = 'Hide';
+        } else {
+          inp.type = 'password';
+          btn.textContent = 'Show';
         }
+      });
 
-        function drawPetals() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const idVal = document.getElementById('loginId').value.trim();
+        const passVal = document.getElementById('loginPass').value;
+        const errEl = document.getElementById('loginError');
 
-            for (var i = 0; i < petalList.length; i++) {
-                var p = petalList[i];
-                p.y = p.y + p.speedY;
-                p.x = p.x + p.speedX + Math.sin(p.y * 0.01) * 0.35;
-                p.angle = p.angle + p.spin;
-
-                if (p.y > canvas.height + 15) {
-                    p.y = -15;
-                    p.x = Math.random() * canvas.width;
-                }
-                if (p.x > canvas.width + 15) {
-                    p.x = -15;
-                }
-                if (p.x < -15) {
-                    p.x = canvas.width + 15;
-                }
-
-                ctx.save();
-                ctx.translate(p.x, p.y);
-                ctx.rotate(p.angle);
-                ctx.fillStyle = p.color;
-                ctx.beginPath();
-                ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-            }
-
-            requestAnimationFrame(drawPetals);
+        if (idVal === AUTH_ID && passVal === AUTH_PASS) {
+          isAuthenticated = true;
+          errEl.classList.add('hidden');
+          document.getElementById('loginScreen').classList.add('hidden');
+          document.getElementById('appShell').classList.remove('hidden');
+          loadEntries();
+          renderApp();
+        } else {
+          errEl.classList.remove('hidden');
         }
+      });
 
-        drawPetals();
-    </script>
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        isAuthenticated = false;
+        document.getElementById('loginPass').value = '';
+        document.getElementById('appShell').classList.add('hidden');
+        document.getElementById('loginScreen').classList.remove('hidden');
+      });
+
+      document.getElementById('openReceiveBtn').addEventListener('click', () => openEntryModal('Fly Pay'));
+      document.getElementById('openRepairBtn').addEventListener('click', () => openEntryModal('Repairing'));
+      document.getElementById('openPaymentBtn').addEventListener('click', () => openPaymentModal());
+      document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+
+      document.getElementById('closeEntryModalBtn').addEventListener('click', closeEntryModal);
+      document.getElementById('cancelEntryBtn').addEventListener('click', closeEntryModal);
+      document.getElementById('quickZeroBtn').addEventListener('click', () => {
+        document.getElementById('entryAmount').value = '0';
+        const noteEl = document.getElementById('entryNote');
+        if (!noteEl.value.trim()) noteEl.value = 'Aaj nahi mangaya (₹0)';
+      });
+
+
+      document.getElementById('entryForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editEntryId').value;
+        const source = document.getElementById('entrySource').value;
+        const amount = Number(document.getElementById('entryAmount').value);
+        const date = document.getElementById('entryDate').value;
+        const note = document.getElementById('entryNote').value.trim();
+
+        if (isNaN(amount) || amount < 0 || !date) return;
+
+        if (editId) {
+          const idx = entries.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            entries[idx] = { ...entries[idx], source, amount, date, note };
+          }
+          showToast('Entry update ho gayi!');
+        } else {
+          entries.push({
+            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            type: 'credit',
+            source,
+            amount,
+            date,
+            note,
+            createdAt: Date.now()
+          });
+          showToast(`${source}: ${formatINR(amount)} save ho gaya!`);
+        }
+        saveEntries();
+        closeEntryModal();
+        renderApp();
+      });
+
+      document.getElementById('closePaymentModalBtn').addEventListener('click', closePaymentModal);
+      document.getElementById('cancelPaymentBtn').addEventListener('click', closePaymentModal);
+
+
+      document.getElementById('paymentForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editPaymentId').value;
+        const source = document.getElementById('paymentSourceInput').value;
+        const amount = Number(document.getElementById('paymentAmount').value);
+        const date = document.getElementById('paymentDate').value;
+        const note = document.getElementById('paymentNote').value.trim();
+
+        if (isNaN(amount) || amount <= 0 || !date || !source) return;
+
+        if (editId) {
+          const idx = entries.findIndex(x => x.id === editId);
+          if (idx !== -1) {
+            entries[idx] = { ...entries[idx], source, amount, date, note };
+          }
+          showToast('Payment update ho gaya!');
+        } else {
+          entries.push({
+            id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            type: 'debit',
+            source,
+            amount,
+            date,
+            note,
+            createdAt: Date.now()
+          });
+          showToast(`${source} se ${formatINR(amount)} kat gaya!`);
+        }
+        saveEntries();
+        closePaymentModal();
+        renderApp();
+      });
+
+      document.getElementById('cancelDeleteBtn').addEventListener('click', closeDeleteConfirm);
+      document.getElementById('confirmDeleteBtn').addEventListener('click', () => {
+        if (pendingDeleteId) {
+          entries = entries.filter(e => e.id !== pendingDeleteId);
+          saveEntries();
+          renderApp();
+          showToast('Entry delete ho gayi.');
+        }
+        closeDeleteConfirm();
+      });
+
+      // Tabs
+      document.getElementById('tabLedgerBtn').addEventListener('click', () => {
+        currentTab = 'ledger';
+        document.getElementById('tabLedgerBtn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white';
+        document.getElementById('tabDateSummaryBtn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white';
+        document.getElementById('ledgerView').classList.remove('hidden');
+        document.getElementById('dateSummaryView').classList.add('hidden');
+      });
+
+      document.getElementById('tabDateSummaryBtn').addEventListener('click', () => {
+        currentTab = 'summary';
+        document.getElementById('tabDateSummaryBtn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-indigo-600 text-white';
+        document.getElementById('tabLedgerBtn').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-slate-400 hover:text-white';
+        document.getElementById('dateSummaryView').classList.remove('hidden');
+        document.getElementById('ledgerView').classList.add('hidden');
+      });
+
+      // Open native calendar picker on click where supported
+      ['entryDate', 'paymentDate', 'filterFromDate', 'filterToDate'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', () => {
+          try { if (typeof el.showPicker === 'function') el.showPicker(); } catch (e) {}
+        });
+      });
+
+      // Filters
+      ['filterSource', 'filterType', 'filterFromDate', 'filterToDate'].forEach(id => {
+        document.getElementById(id).addEventListener('change', renderApp);
+      });
+      document.getElementById('filterSearch').addEventListener('input', renderApp);
+      document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+        document.getElementById('filterSource').value = 'ALL';
+        document.getElementById('filterType').value = 'ALL';
+        document.getElementById('filterFromDate').value = '';
+        document.getElementById('filterToDate').value = '';
+        document.getElementById('filterSearch').value = '';
+        renderApp();
+      });
+    })();
+  </script>
 </body>
 </html>
